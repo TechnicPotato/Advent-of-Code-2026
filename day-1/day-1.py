@@ -19,7 +19,7 @@ with open(filepath, "r") as file:
     for i in storage:
         buckets[storage[i]].append(i)
     
-    print(buckets)
+    # Part 1
     ptr = count - 3
     factors = 0
     output = 1
@@ -29,4 +29,17 @@ with open(filepath, "r") as file:
                 factors += 1   
                 output = output * i
         ptr -= 1
+    print(output)
+    
+    ptr = 0
+    output = 1
+    factors = 0
+    # Part 2
+    while ptr < count and factors < 3:
+        if len(buckets[ptr]) > 0:
+            for i in buckets[ptr]:
+                if factors < 3:
+                    factors += 1   
+                    output = output * i
+        ptr += 1
     print(output)
